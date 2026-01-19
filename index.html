@@ -60,14 +60,14 @@
         .methodology-section { padding: 120px 0; background: radial-gradient(circle at top right, rgba(82, 65, 176, 0.05), transparent); }
         .methodology-container { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 40px; }
         
-        .method-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.1); border-radius: 30px; padding: 40px; position: relative; overflow: hidden; }
+        .method-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.1); border-radius: 30px; padding: 40px; position: relative; overflow: hidden; display: flex; flex-direction: column; }
         .method-card::before { content: ""; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--gold); }
         .method-card.agency::before { background: var(--magenta); }
 
         .method-card h3 { text-align: left; margin-bottom: 25px; font-size: 1.8rem; display: flex; align-items: center; gap: 15px; }
         .method-card h3 i { font-size: 1.4rem; opacity: 0.8; }
 
-        .method-list { list-style: none; }
+        .method-list { list-style: none; flex-grow: 1; }
         .method-list li { margin-bottom: 20px; display: flex; gap: 15px; align-items: flex-start; }
         .method-list .step-num { background: rgba(223, 214, 181, 0.1); color: var(--gold); width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.8rem; font-weight: 700; border: 1px solid rgba(223, 214, 181, 0.3); }
         .method-list .check-icon { color: var(--magenta); font-size: 1.1rem; margin-top: 4px; }
@@ -193,6 +193,9 @@
                             </div>
                         </li>
                     </ul>
+                    <div style="margin-top: 30px;">
+                        <a href="academy.html" class="btn-cta" style="width: 100%; font-size: 0.75rem;">Ver Detalle en Academy <i class="fa-solid fa-graduation-cap" style="margin-left:10px;"></i></a>
+                    </div>
                 </div>
 
                 <div class="method-card agency">

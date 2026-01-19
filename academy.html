@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Programa de Escalado | bi.lab Academy</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #050506;
+            --bg-surface: #0d0d0f;
+            --gold: #DFD6B5;
+            --violet: #5241B0;
+            --magenta: #BC65DE;
+            --cream: #FDFAF0;
+            --text-muted: #88888b;
+            --font-title: 'Quicksand', sans-serif;
+            --font-body: 'Archivo', sans-serif;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background-color: var(--bg-dark); color: var(--cream); font-family: var(--font-body); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+        
+        #edu-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; opacity: 0.3; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+        /* Header */
+        header { padding: 30px 0; border-bottom: 1px solid var(--border); background: rgba(5, 5, 6, 0.9); backdrop-filter: blur(20px); position: sticky; top: 0; z-index: 1000; }
+        .header-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo-img { height: 35px; }
+
+        /* Hero */
+        .hero-edu { padding: 100px 0 60px; text-align: center; }
+        .hero-edu h1 { font-family: var(--font-title); font-size: clamp(2.2rem, 5vw, 3.5rem); margin-bottom: 20px; line-height: 1.2; }
+        .hero-edu p { color: var(--text-muted); font-size: 1.2rem; max-width: 800px; margin: 0 auto; }
+
+        /* Phase Styling */
+        .phase-container { margin-bottom: 100px; }
+        .phase-header { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 40px; display: flex; align-items: flex-end; gap: 20px; }
+        .phase-number { font-size: 4rem; font-family: var(--font-title); font-weight: 700; color: rgba(223, 214, 181, 0.1); line-height: 0.8; }
+        .phase-title { font-family: var(--font-title); font-size: 1.8rem; color: var(--gold); text-transform: uppercase; letter-spacing: 2px; }
+
+        /* Bento Grid */
+        .curriculum-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
+        
+        .bento-card { 
+            background: var(--bg-surface); 
+            border: 1px solid var(--border); 
+            border-radius: 20px; 
+            padding: 35px; 
+            transition: 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            display: flex;
+            flex-direction: column;
+        }
+        .bento-card:hover { border-color: var(--magenta); background: rgba(255,255,255,0.02); transform: translateY(-5px); }
+        
+        .span-6 { grid-column: span 6; }
+        .span-4 { grid-column: span 4; }
+        .span-8 { grid-column: span 8; }
+        .span-12 { grid-column: span 12; }
+
+        .card-icon { width: 45px; height: 45px; background: rgba(255,255,255,0.03); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; color: var(--gold); border: 1px solid var(--border); }
+        .bento-card h3 { font-family: var(--font-title); font-size: 1.3rem; margin-bottom: 12px; }
+        .bento-card p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.5; }
+
+        /* Special AI Card */
+        .ai-card { background: linear-gradient(145deg, #0d0d0f 0%, #1a1525 100%); border: 1px solid var(--violet); }
+        .ai-card .card-icon { background: var(--violet); color: white; }
+
+        /* Special Predictability Card */
+        .predictable-card { background: linear-gradient(145deg, #0d0d0f 0%, #151512 100%); border: 1px solid var(--gold); }
+        .predictable-card .card-icon { background: var(--gold); color: var(--bg-dark); }
+
+        /* Pillars Section */
+        .phil-section { padding: 80px 0; background: rgba(255,255,255,0.01); border-radius: 40px; margin-bottom: 100px; }
+        .phil-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 40px; }
+        .phil-item { text-align: center; padding: 20px; }
+        .phil-item i { font-size: 1.5rem; color: var(--magenta); margin-bottom: 15px; }
+        .phil-item h4 { font-family: var(--font-title); margin-bottom: 10px; font-size: 1.1rem; }
+        .phil-item p { font-size: 0.85rem; color: var(--text-muted); }
+
+        .footer-cta { text-align: center; padding: 100px 0; }
+        .btn-academy { 
+            display: inline-flex; align-items: center; gap: 15px;
+            padding: 22px 50px; background: var(--cream); color: var(--bg-dark); 
+            border-radius: 60px; text-decoration: none; font-weight: 700; 
+            transition: 0.3s; 
+        }
+        .btn-academy:hover { transform: translateY(-3px); background: var(--gold); box-shadow: 0 10px 30px rgba(223, 214, 181, 0.3); }
+
+        @media (max-width: 992px) {
+            .span-6, .span-4, .span-8 { grid-column: span 12; }
+            .phase-number { font-size: 3rem; }
+            .phase-title { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="edu-canvas"></canvas>
+
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/648WK3qUUy8DeS9NGDVH/media/2ab0c314-516c-4f26-8ad8-e35db41baf1b.png" alt="bi.lab" class="logo-img">
+                <div style="font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; color: var(--magenta); border: 1px solid var(--magenta); padding: 5px 12px; border-radius: 4px;">SYSTEMS & EDUCATION</div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-edu">
+        <div class="container">
+            <h1 class="highlight-text">Ecosistema de Formación para el<br>Alto Rendimiento Inmobiliario</h1>
+            <p>Un recorrido secuencial diseñado para transformar tu capacidad operativa, estratégica y tecnológica.</p>
+        </div>
+    </section>
+
+    <div class="container">
+        
+        <section class="phase-container">
+            <div class="phase-header">
+                <span class="phase-number">01</span>
+                <h2 class="phase-title">Fundamentos e Identidad</h2>
+            </div>
+            <div class="curriculum-grid">
+                <div class="bento-card span-6">
+                    <div class="card-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                    <h3>Diagnóstico de Negocio</h3>
+                    <p>Identificación de la etapa actual de tu empresa. Auditoría de procesos comerciales y detección de brechas de rentabilidad.</p>
+                </div>
+                <div class="bento-card span-6">
+                    <div class="card-icon"><i class="fa-solid fa-users-gear"></i></div>
+                    <h3>Definición de Públicos y Nichos</h3>
+                    <p>Construcción del cliente ideal. Entendimiento de la comunicación de nicho como única vía para la diferenciación en un mercado saturado.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="phase-container">
+            <div class="phase-header">
+                <span class="phase-number">02</span>
+                <h2 class="phase-title">Estrategia y Comunicación</h2>
+            </div>
+            <div class="curriculum-grid">
+                <div class="bento-card span-4">
+                    <div class="card-icon"><i class="fa-solid fa-comments"></i></div>
+                    <h3>Venta de Soluciones</h3>
+                    <p>El inmueble como vehículo. Cómo estructurar mensajes que resuelvan el "dolor" del cliente antes de mostrar la propiedad.</p>
+                </div>
+                <div class="bento-card span-8">
+                    <div class="card-icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                    <h3>Nutrición de Prospectos</h3>
+                    <p>Metodología de acompañamiento: el proceso exacto desde que una persona interactúa con un anuncio hasta que se concreta la visita técnica.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="phase-container">
+            <div class="phase-header">
+                <span class="phase-number">03</span>
+                <h2 class="phase-title">Sistemas e Infraestructura</h2>
+            </div>
+            <div class="curriculum-grid">
+                <div class="bento-card span-12">
+                    <div class="card-icon"><i class="fa-solid fa-database"></i></div>
+                    <h3>Arquitectura de Base de Datos y CRM</h3>
+                    <p>Tu mayor activo es tu data. Aprendizaje técnico sobre la recolección, filtrado y automatización de prospectos dentro de tu ecosistema CRM para eliminar el error humano.</p>
+                </div>
+                <div class="bento-card span-6">
+                    <div class="card-icon"><i class="fa-solid fa-sitemap"></i></div>
+                    <h3>Organización Operativa (Notion)</h3>
+                    <p>Centralización de tareas, gestión de objetivos y control de inventario comercial mediante herramientas de productividad avanzadas.</p>
+                </div>
+                <div class="bento-card span-6">
+                    <div class="card-icon"><i class="fa-solid fa-robot"></i></div>
+                    <h3>Automatizaciones de Flujo</h3>
+                    <p>Cómo delegar en la tecnología el seguimiento básico y la calificación de leads, permitiéndote enfocar solo en el cierre.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="phase-container">
+            <div class="phase-header">
+                <span class="phase-number">04</span>
+                <h2 class="phase-title">Inteligencia Artificial Aplicada</h2>
+            </div>
+            <div class="curriculum-grid">
+                <div class="bento-card span-12 ai-card">
+                    <div class="card-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                    <h3 style="color: var(--violet);">Co-pilotaje con Sistemas Expertos IA</h3>
+                    <p style="color: var(--cream);">Módulo intensivo para dominar los GPTs entregados por bi.lab. Aprenderás ingeniería de prompts aplicada a Real Estate para que la IA genere guiones de venta y captación con tu tono de voz, tus datos específicos y un enfoque de alta conversión.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="phase-container">
+            <div class="phase-header">
+                <span class="phase-number">05</span>
+                <h2 class="phase-title">Tu Modelo de Negocio Predictible</h2>
+            </div>
+            <div class="curriculum-grid">
+                <div class="bento-card span-12 predictable-card">
+                    <div class="card-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <h3 style="color: var(--gold);">Ingeniería de Resultados Propios</h3>
+                    <p style="color: var(--cream);">Construcción de un motor de predictibilidad basado íntegramente en tus propias métricas de gestión. Aprenderás a cruzar tus datos reales de contactos y conversaciones para determinar con exactitud el volumen de actividad necesario para asegurar cada captación y venta. El fin de la incertidumbre comercial.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="phil-section">
+            <div class="container">
+                <h2 style="text-align: center; font-family: var(--font-title); margin-bottom: 20px;">Pilares del Programa</h2>
+                <div class="phil-grid">
+                    <div class="phil-item">
+                        <i class="fa-solid fa-infinity"></i>
+                        <h4>Hormozi Framework</h4>
+                        <p>Ofertas irresistibles y volumen de leads calificados.</p>
+                    </div>
+                    <div class="phil-item">
+                        <i class="fa-solid fa-eye"></i>
+                        <h4>Day Trading Attention</h4>
+                        <p>La filosofía Gary Vee de dominar la atención en redes.</p>
+                    </div>
+                    <div class="phil-item">
+                        <i class="fa-solid fa-flask"></i>
+                        <h4>Lean Real Estate</h4>
+                        <p>Validar con bajo costo y escalar lo que funciona.</p>
+                    </div>
+                    <div class="phil-item">
+                        <i class="fa-solid fa-bullseye"></i>
+                        <h4>Google OKRs</h4>
+                        <p>Objetivos ambiciosos con métricas de seguimiento diario.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="footer-cta">
+            <a href="#" class="btn-academy">
+                <span>Aplicar al Programa Academy</span>
+                <i class="fa-solid fa-chevron-right"></i>
+            </a>
+        </div>
+
+    </div>
+
+    <script>
+        const canvas = document.getElementById('edu-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height, particles = [];
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.12;
+                this.vy = (Math.random() - 0.5) * 0.12;
+            }
+            update() {
+                this.x += this.vx; this.y += this.vy;
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+            }
+        }
+
+        for(let i=0; i<30; i++) particles.push(new Particle());
+
+        function animate() {
+            ctx.clearRect(0,0,width,height);
+            particles.forEach((p, i) => {
+                p.update();
+                ctx.fillStyle = 'rgba(188, 101, 222, 0.4)';
+                ctx.beginPath(); ctx.arc(p.x, p.y, 1.2, 0, Math.PI*2); ctx.fill();
+
+                for(let j=i+1; j<particles.length; j++) {
+                    const p2 = particles[j];
+                    const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                    if(dist < 200) {
+                        ctx.strokeStyle = `rgba(223, 214, 181, ${0.1 * (1 - dist/200)})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+                    }
+                }
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>

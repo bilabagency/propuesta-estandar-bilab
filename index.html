@@ -33,12 +33,13 @@
 
         .container { max-width: var(--container-width); margin: 0 auto; padding: 0 20px; position: relative; z-index: 2; }
 
-        /* Tipografía - Se elimina justify para evitar espacios raros */
+        /* Tipografía */
         h1, h2, h3 { font-family: var(--font-title); font-weight: 700; line-height: 1.1; text-align: center; }
         p { color: var(--text-grey); line-height: 1.6; text-align: center; text-wrap: pretty; }
         
         .highlight-text { background: linear-gradient(90deg, var(--cream) 0%, var(--gold) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .section-title { font-size: 2.8rem; margin-bottom: 60px; text-align: center; }
+        .section-title { font-size: 2.8rem; margin-bottom: 20px; text-align: center; }
+        .section-subtitle { max-width: 800px; margin: 0 auto 60px auto; font-size: 1.1rem; }
 
         /* Header Logo Centrado */
         header { position: fixed; top: 0; width: 100%; z-index: 1000; padding: 25px 0; transition: 0.4s; }
@@ -55,6 +56,28 @@
         .btn-cta { display: inline-flex; align-items: center; justify-content: center; padding: 16px 35px; background: rgba(223, 214, 181, 0.05); border: 1px solid var(--gold); color: var(--gold); border-radius: 50px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; font-size: 0.85rem; cursor: pointer; transition: 0.3s; text-decoration: none; }
         .btn-cta:hover { color: var(--bg-dark); background: var(--gold); box-shadow: 0 0 30px rgba(223, 214, 181, 0.4); }
 
+        /* Metodología */
+        .methodology-section { padding: 120px 0; background: radial-gradient(circle at top right, rgba(82, 65, 176, 0.05), transparent); }
+        .methodology-container { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 40px; }
+        
+        .method-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.1); border-radius: 30px; padding: 40px; position: relative; overflow: hidden; }
+        .method-card::before { content: ""; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--gold); }
+        .method-card.agency::before { background: var(--magenta); }
+
+        .method-card h3 { text-align: left; margin-bottom: 25px; font-size: 1.8rem; display: flex; align-items: center; gap: 15px; }
+        .method-card h3 i { font-size: 1.4rem; opacity: 0.8; }
+
+        .method-list { list-style: none; }
+        .method-list li { margin-bottom: 20px; display: flex; gap: 15px; align-items: flex-start; }
+        .method-list .step-num { background: rgba(223, 214, 181, 0.1); color: var(--gold); width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.8rem; font-weight: 700; border: 1px solid rgba(223, 214, 181, 0.3); }
+        .method-list .check-icon { color: var(--magenta); font-size: 1.1rem; margin-top: 4px; }
+        .method-list .list-content { text-align: left; }
+        .method-list .list-content strong { color: var(--cream); display: block; margin-bottom: 4px; }
+        .method-list .list-content p { text-align: left; font-size: 0.95rem; }
+
+        .scaling-logic { margin-top: 60px; text-align: center; padding: 40px; border-radius: 24px; background: rgba(255,255,255,0.01); border: 1px dashed rgba(255,255,255,0.1); }
+        .scaling-logic p { font-size: 1.2rem; color: var(--cream); max-width: 900px; margin: 0 auto; line-height: 1.4; }
+
         /* Servicios */
         .services-section { padding: 120px 0; }
         .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 30px; }
@@ -62,14 +85,15 @@
         .service-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 45px 35px; border-radius: 24px; transition: 0.4s; backdrop-filter: blur(10px); display: flex; flex-direction: column; text-align: left; }
         .service-card:hover { transform: translateY(-10px); border-color: var(--gold); background: rgba(255,255,255,0.04); }
         .service-icon { font-size: 2.5rem; color: var(--gold); margin-bottom: 25px; text-align: left; }
-        .service-card h3 { font-size: 1.6rem; margin-bottom: 20px; color: var(--gold); text-align: left; }
-        .service-card p { text-align: left; margin-bottom: 20px; color: var(--cream); font-weight: 500; }
+        .service-card h3 { font-size: 1.4rem; margin-bottom: 20px; color: var(--gold); text-align: left; text-transform: uppercase; letter-spacing: 1px; }
+        .service-card p { text-align: left; margin-bottom: 20px; color: var(--cream); font-weight: 400; font-size: 0.95rem; }
         
         .service-card ul { list-style: none; flex-grow: 1; }
-        .service-card li { margin-bottom: 12px; color: var(--text-grey); display: flex; align-items: flex-start; gap: 12px; text-align: left; font-size: 1.05rem; }
+        .service-card li { margin-bottom: 12px; color: var(--text-grey); display: flex; align-items: flex-start; gap: 12px; text-align: left; font-size: 1rem; }
         .service-card li i { color: var(--magenta); margin-top: 5px; flex-shrink: 0; }
 
-        .btn-gpt { background: linear-gradient(45deg, var(--violet), var(--magenta)); border: none; color: white; margin-top: 20px; width: 100%; font-weight: 700; }
+        .btn-card { margin-top: 25px; width: 100%; font-weight: 700; font-size: 0.8rem; }
+        .btn-gpt { background: linear-gradient(45deg, var(--violet), var(--magenta)); border: none; color: white; }
 
         /* Estructura de Inversión */
         .investment-section { padding: 120px 0; position: relative; z-index: 5; }
@@ -96,6 +120,7 @@
             .hero-title { font-size: 2.8rem; }
             .hero-subtitle { font-size: 1.2rem; }
             .section-title { font-size: 2rem; }
+            .methodology-container { grid-template-columns: 1fr; }
             .services-grid, .investment-grid { grid-template-columns: 1fr; }
             .service-card { padding: 35px 25px; text-align: center; }
             .service-icon, .service-card h3, .service-card p { text-align: center; }
@@ -119,75 +144,181 @@
         <div class="container">
             <h1 class="hero-title">Vende y capta propiedades de manera <span class="highlight-text">sistemática.</span></h1>
             <p class="hero-subtitle">Optimizamos tu ecosistema digital y ejecutamos tu pauta publicitaria mientras vos te enfocás en cerrar operaciones.</p>
-            <div class="btn-cta-wrapper"><a href="#detalles" class="btn-cta">Explorar Propuesta <i class="fa-solid fa-arrow-down" style="margin-left:10px;"></i></a></div>
+            <div class="btn-cta-wrapper"><a href="#metodologia" class="btn-cta">Descubrir Metodología <i class="fa-solid fa-arrow-down" style="margin-left:10px;"></i></a></div>
+        </div>
+    </section>
+
+    <section id="metodologia" class="methodology-section">
+        <div class="container">
+            <h2 class="section-title">Metodología de la Propuesta</h2>
+            <p class="section-subtitle">Un proceso diseñado para escalar tus resultados cuidando tu inversión en cada etapa.</p>
+
+            <div class="methodology-container">
+                <div class="method-card">
+                    <h3 class="highlight-text"><i class="fa-solid fa-user-graduate"></i> Tu Formación (3 meses)</h3>
+                    <ul class="method-list">
+                        <li>
+                            <span class="step-num">1</span>
+                            <div class="list-content">
+                                <strong>Psicología del Prospecto Digital</strong>
+                                <p>Entenderás quiénes son y qué buscan los leads que llegan por redes sociales. Antes de venderle tenés que entender qué problema tienen y si se lo podés solucionar con tu servicio.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="step-num">2</span>
+                            <div class="list-content">
+                                <strong>Conversaciones de Alto Valor</strong>
+                                <p>Aprenderás a calificar interesados para convertirlos en captaciones o ventas reales.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="step-num">3</span>
+                            <div class="list-content">
+                                <strong>Estrategia Orgánica</strong>
+                                <p>Qué publicar sí o sí para generar la confianza necesaria para lograr captaciones y ventas por redes.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="step-num">4</span>
+                            <div class="list-content">
+                                <strong>Guionado de Venta</strong>
+                                <p>Domina la estructura exacta para que tus videos de venta conviertan desconocidos en clientes.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="step-num">5</span>
+                            <div class="list-content">
+                                <strong>Guionado de Captación</strong>
+                                <p>Cómo hablarle al propietario para que confíe en vos para vender su propiedad.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="method-card agency">
+                    <h3 style="color: var(--magenta);"><i class="fa-solid fa-rocket"></i> Nuestra Ejecución</h3>
+                    <ul class="method-list">
+                        <li>
+                            <i class="fa-solid fa-circle-check check-icon"></i>
+                            <div class="list-content">
+                                <strong>Gestión de Publicidad Paga</strong>
+                                <p>Administramos tu presupuesto en Meta Ads para maximizar el retorno.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-circle-check check-icon"></i>
+                            <div class="list-content">
+                                <strong>Edición de Contenido Profesional</strong>
+                                <p>Convertimos tus filmaciones en piezas de alto impacto para captación y venta.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-circle-check check-icon"></i>
+                            <div class="list-content">
+                                <strong>Automatizaciones en CRM</strong>
+                                <p>Configuramos los flujos básicos para que ningún lead se pierda por falta de seguimiento.</p>
+                            </div>
+                        </li>
+                    </ul>
+                    <div style="margin-top: 40px; padding: 20px; background: rgba(188, 101, 222, 0.05); border-radius: 15px; border: 1px solid rgba(188, 101, 222, 0.2);">
+                        <p style="text-align: left; color: var(--cream); font-weight: 500; font-size: 0.9rem;">
+                            <i class="fa-solid fa-bullseye" style="color: var(--magenta); margin-right: 10px;"></i>
+                            Nuestro foco: Que hables solo con gente realmente interesada en transaccionar con vos.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scaling-logic">
+                <p>Escalamos la inversión en equipo y anuncios <strong>solo cuando los resultados son tangibles</strong>. Priorizamos cuidar tu capital mientras validamos el proceso.</p>
+                <div class="btn-cta-wrapper" style="margin-top: 30px;">
+                    <a href="#detalles" class="btn-cta">Mirá qué incluye el proceso <i class="fa-solid fa-arrow-right" style="margin-left:10px;"></i></a>
+                </div>
+            </div>
         </div>
     </section>
 
     <section id="detalles" class="services-section">
         <div class="container">
-            <h2 class="section-title highlight-text">Detalles de la Propuesta Técnica</h2>
+            <h2 class="section-title highlight-text">Detalle de la Propuesta Técnica</h2>
+            <p class="section-subtitle">Todo lo necesario para que tu negocio inmobiliario escale de forma sólida y profesional.</p>
+            
             <div class="services-grid">
+                <div class="service-card" style="border-color: var(--gold);">
+                    <div class="service-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <h3>1. Programa Educativo</h3>
+                    <p>Acceso a nuestra formación exclusiva para inmobiliarios. Aprenderás a dominar la psicología del cliente digital y las estrategias orgánicas que generan confianza.</p>
+                    <a href="academy.html" class="btn-cta btn-card">Acceder al Programa <i class="fa-solid fa-lock" style="margin-left:8px; font-size:0.7rem;"></i></a>
+                </div>
+
                 <div class="service-card">
                     <div class="service-icon"><i class="fa-solid fa-gears"></i></div>
-                    <h3>1. Onboarding y Configuración</h3>
+                    <h3>2. Onboarding y Configuración</h3>
                     <ul>
                         <li><i class="fa-solid fa-check"></i> Revisión del Portfolio Comercial de Meta.</li>
                         <li><i class="fa-solid fa-check"></i> Conexión de WhatsApp al CRM y Meta.</li>
                         <li><i class="fa-solid fa-check"></i> Selección estratégica de activos a anunciar.</li>
                     </ul>
                 </div>
+
                 <div class="service-card">
                     <div class="service-icon"><i class="fa-solid fa-comments"></i></div>
-                    <h3>2. Acompañamiento Continuo</h3>
+                    <h3>3. Acompañamiento Mutuo</h3>
                     <ul>
                         <li><i class="fa-solid fa-check"></i> 1 Llamada mensual estratégica con los socios.</li>
                         <li><i class="fa-solid fa-check"></i> Curaduría constante de tus contenidos.</li>
                         <li><i class="fa-solid fa-check"></i> Soporte diario vía WhatsApp para optimización.</li>
                     </ul>
                 </div>
-                <div class="service-card" style="border: 1px solid var(--magenta); background: rgba(188, 101, 222, 0.03);">
-                    <div class="service-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-                    <h3>3. Producción y Edición Audiovisual</h3>
-                    <p>Vos filmás, nosotros editamos y la IA te da el guion perfecto.</p>
+
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-video"></i></div>
+                    <h3>4. Producción Audiovisual</h3>
+                    <p>Vos filmás, nosotros editamos. Optimizamos tu material para captar la atención en segundos.</p>
                     <ul>
                         <li><i class="fa-solid fa-check"></i> Edición profesional del material enviado.</li>
-                        <li><i class="fa-solid fa-check"></i> Entrega de GPTs exclusivos para tu negocio.</li>
-                        <li><i class="fa-solid fa-check"></i> Guionado IA de videos de venta y posteos orgánicos.</li>
+                        <li><i class="fa-solid fa-check"></i> Formatos optimizados para Reels y Anuncios.</li>
                     </ul>
-                    <a href="https://chatgpt.com/g/g-6967f1ab255c8191a636a7b62bd0b6cf-guionador-de-anuncios-venta-bi-lab-agency-app" target="_blank" class="btn-cta btn-gpt"><i class="fa-solid fa-robot" style="margin-right:10px;"></i> Ver Ejemplo de Guionador IA</a>
                 </div>
+
+                <div class="service-card" style="border: 1px solid var(--magenta); background: rgba(188, 101, 222, 0.03);">
+                    <div class="service-icon"><i class="fa-solid fa-robot"></i></div>
+                    <h3>5. Sistema Experto: Chat IA</h3>
+                    <p>Guionador de anuncios de <strong>venta</strong> con Inteligencia Artificial pensado exclusivamente para vos y tu stock.</p>
+                    <a href="#" class="btn-cta btn-card btn-gpt"><i class="fa-solid fa-sparkles" style="margin-right:8px;"></i> Abrir Guionador Venta</a>
+                </div>
+
+                <div class="service-card" style="border: 1px solid var(--magenta); background: rgba(188, 101, 222, 0.03);">
+                    <div class="service-icon"><i class="fa-solid fa-brain"></i></div>
+                    <h3>6. Sistema Experto: Chat IA</h3>
+                    <p>Guionador de anuncios de <strong>captación</strong> de propiedades con IA entrenado con tus diferenciales de marca.</p>
+                    <a href="#" class="btn-cta btn-card btn-gpt"><i class="fa-solid fa-sparkles" style="margin-right:8px;"></i> Abrir Guionador Captación</a>
+                </div>
+
                 <div class="service-card">
                     <div class="service-icon"><i class="fa-solid fa-chart-line"></i></div>
-                    <h3>4. Publicidad en Meta Ads</h3>
+                    <h3>7. Publicidad en Meta Ads</h3>
+                    <p><strong>Lo gestionamos nosotros.</strong> Ejecutamos y monitoreamos tu inversión para asegurar resultados tangibles.</p>
                     <ul>
-                        <li><i class="fa-solid fa-check"></i> Lanzamiento y monitoreo constante de campañas.</li>
-                        <li><i class="fa-solid fa-check"></i> Gestión profesional del presupuesto de pauta.</li>
-                        <li><i class="fa-solid fa-check"></i> Enfoque en leads de calidad para venta y captación.</li>
+                        <li><i class="fa-solid fa-check"></i> Lanzamiento y monitoreo constante.</li>
+                        <li><i class="fa-solid fa-check"></i> Gestión profesional del presupuesto.</li>
                     </ul>
                 </div>
+
                 <div class="service-card">
                     <div class="service-icon"><i class="fa-solid fa-database"></i></div>
-                    <h3>5. CRM y Automatizaciones</h3>
+                    <h3>8. CRM y Automatizaciones</h3>
+                    <p><strong>Lo hacemos nosotros.</strong> Configuramos tu embudo de ventas para que tu seguimiento sea impecable.</p>
                     <ul>
-                        <li><i class="fa-solid fa-check"></i> Diseño de Pipelines de venta y captación.</li>
-                        <li><i class="fa-solid fa-check"></i> 3 Llamadas de entrenamiento (grabadas).</li>
-                        <li><i class="fa-solid fa-check"></i> Implementación de flujos de trabajo automáticos.</li>
-                    </ul>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon"><i class="fa-solid fa-graduation-cap"></i></div>
-                    <h3>6. Contenido Educativo y Herramientas</h3>
-                    <ul>
-                        <li><i class="fa-solid fa-check"></i> Librería de videos para el uso correcto del CRM.</li>
-                        <li><i class="fa-solid fa-check"></i> Entrenamiento en herramientas GPT entregadas.</li>
-                        <li><i class="fa-solid fa-check"></i> Guías de gestión de leads y avatars de público.</li>
+                        <li><i class="fa-solid fa-check"></i> Diseño y gestión de Pipelines.</li>
+                        <li><i class="fa-solid fa-check"></i> Implementación de flujos automáticos.</li>
                     </ul>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="investment-section">
+    <section id="inversion" class="investment-section">
         <div class="container">
             <h2 class="section-title">Estructura de Inversión</h2>
             <div class="investment-grid">
